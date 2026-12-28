@@ -222,7 +222,10 @@ html {
   aspect-ratio: 1 / 1;
   border-radius: 6px;
   overflow: hidden;
-  background-color: var(--cds-layer-02);
+  // Shows through the transparent portrait, so it follows the light/dark theme
+  background:
+    radial-gradient(circle at 58% 35%, rgba(15, 98, 254, 0.38), rgba(15, 98, 254, 0.08) 70%),
+    var(--cds-layer-02);
 }
 
 .portrait-img {
