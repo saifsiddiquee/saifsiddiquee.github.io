@@ -107,7 +107,7 @@ export function ProjectCard({ project, onOpenCaseStudy }) {
           renderIcon={ArrowRight}
           onClick={() => onOpenCaseStudy(project)}
         >
-          Case Study
+          Case study
         </Button>
 
         <div style={{ display: 'flex', gap: '0.25rem' }}>
@@ -115,7 +115,7 @@ export function ProjectCard({ project, onOpenCaseStudy }) {
             <Button
               hasIconOnly
               renderIcon={Launch}
-              iconDescription="Live App / Store"
+              iconDescription="Open app or website"
               tooltipPosition="top"
               size="sm"
               kind="ghost"
@@ -128,7 +128,7 @@ export function ProjectCard({ project, onOpenCaseStudy }) {
             <Button
               hasIconOnly
               renderIcon={LogoGithub}
-              iconDescription="View Code"
+              iconDescription="View on GitHub"
               tooltipPosition="top"
               size="sm"
               kind="ghost"

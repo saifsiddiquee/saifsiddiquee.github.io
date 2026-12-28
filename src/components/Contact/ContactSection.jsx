@@ -36,10 +36,10 @@ export function ContactSection() {
       <FlexGrid>
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">06 // Initiate Contact</span>
-            <h2 className="section-title">Let's Connect</h2>
+            <span className="section-label">06 // Contact</span>
+            <h2 className="section-title">Get in touch</h2>
             <p className="section-desc">
-              Currently open to discuss Senior Software Engineer roles, high-scale mobile system architecture, and technical consulting.
+              I'm open to Senior Software Engineer roles and consulting work, and happy to talk about mobile architecture. Email is the best way to reach me.
             </p>
           </Column>
         </Row>
@@ -59,7 +59,7 @@ export function ContactSection() {
                 color: 'var(--cds-text-primary)',
                 marginBottom: '1.5rem'
               }}>
-                Direct Communication Channels
+                Contact details
               </h3>
 
               {/* Email Block with Copy */}
@@ -78,7 +78,7 @@ export function ContactSection() {
                   <Email size={20} style={{ color: 'var(--cds-link-primary, #0f62fe)' }} />
                   <div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--cds-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                      Primary Email
+                      Email
                     </div>
                     <a
                       href={`mailto:${contactsData.email}`}
@@ -109,7 +109,7 @@ export function ContactSection() {
                     kind="primary"
                     href={`mailto:${contactsData.email}`}
                   >
-                    Send Email
+                    Send email
                   </Button>
                 </div>
               </div>
@@ -182,7 +182,7 @@ export function ContactSection() {
                   color: 'var(--cds-text-primary)',
                   marginBottom: '1rem'
                 }}>
-                  Curriculum Vitae
+                  Résumé
                 </h3>
                 <p style={{
                   fontSize: '0.9375rem',
@@ -190,7 +190,7 @@ export function ContactSection() {
                   color: 'var(--cds-text-secondary)',
                   marginBottom: '1.5rem'
                 }}>
-                  Detailed overview of 5+ years of engineering leadership, production project deliverables, technical stacks, and academic credentials.
+                  My 5+ years of work, the projects I've shipped, the tools I use and where I studied.
                 </p>
 
                 <Button
@@ -201,7 +201,7 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   style={{ width: '100%', justifyContent: 'space-between', marginBottom: '2rem' }}
                 >
-                  Download Résumé (PDF)
+                  Download résumé (PDF)
                 </Button>
               </div>
 
@@ -215,7 +215,7 @@ export function ContactSection() {
                   color: 'var(--cds-text-secondary)',
                   marginBottom: '0.75rem'
                 }}>
-                  Public Profiles & Code Repositories
+                  Find me online
                 </div>
                 <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <Button

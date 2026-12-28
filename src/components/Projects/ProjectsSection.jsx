@@ -32,10 +32,10 @@ export function ProjectsSection() {
       <FlexGrid>
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">01 // Engineering Showcase</span>
-            <h2 className="section-title">Featured Production Systems</h2>
+            <span className="section-label">01 // Work</span>
+            <h2 className="section-title">Things I've built</h2>
             <p className="section-desc">
-              Selected production mobile and distributed architectures solving complex offline data synchronization, high-frequency stock trading, and large-scale enterprise workflows.
+              A few of the production apps I've worked on, from offline loan collection to live stock trading. Open a case study to see how each one was built.
             </p>
           </Column>
         </Row>
@@ -62,7 +62,7 @@ export function ProjectsSection() {
               renderIcon={ArrowRight}
               onClick={() => navigate('/projects')}
             >
-              View All Projects ({projectsData.length})
+              See all projects ({projectsData.length})
             </Button>
           </Column>
         </Row>

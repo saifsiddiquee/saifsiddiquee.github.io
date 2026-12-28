@@ -10,239 +10,239 @@ import ten from '../assets/svg/projects/ten.svg'
 export const projectsData = [
   {
     id: 'smart-po',
-    title: 'Smart PO — BRAC Microfinance Enterprise App',
-    shortDesc: 'Nationwide enterprise Android platform enabling thousands of field Programme Organizers to collect microloans and disburse funds with offline-first synchronization.',
+    title: 'Smart PO: BRAC Microfinance Field App',
+    shortDesc: 'Android app that thousands of BRAC Programme Organizers use to collect loan payments and disburse funds. It works offline and syncs when a connection comes back.',
     tags: ['Android', 'Kotlin', 'Java', 'Room SQLite', 'MVVM', 'Offline-First'],
     featured: true,
-    impact: 'Powers daily transactions across hundreds of rural & urban branches',
+    impact: 'Used for daily transactions in hundreds of rural and urban branches',
     image: five,
-    demo: 'https://www.bracits.com/product/smartpo',
+    demo: '',
     code: '', // Enterprise proprietary
     appStore: '',
-    playStore: 'https://www.bracits.com/product/smartpo',
+    playStore: '',
     caseStudy: {
-      overview: 'Smart PO is the operational backbone of BRAC Microfinance field operations. It replaced paper ledgers with an intelligent mobile system utilized daily by thousands of Programme Organizers across Bangladesh.',
-      problem: 'Field officers operating in remote rural areas constantly faced intermittent 2G/3G connectivity, causing transaction failures, double entries, and multi-hour data synchronization delays with central mainframes.',
-      constraints: 'Strict regulatory financial compliance, battery life constraints in rural areas without power, low-spec Android devices (2GB RAM), zero tolerance for lost financial ledger entries.',
-      architecture: 'Clean Architecture with MVVM, Room SQLite for encrypted local caching, bidirectional conflict-free sync engine using queued background work (WorkManager), and secure tokenized REST APIs.',
+      overview: 'Smart PO is the app BRAC Microfinance runs its field operations on. It replaced paper ledgers, and thousands of Programme Organizers across Bangladesh use it every day.',
+      problem: 'Field officers in remote areas often had patchy 2G/3G. Transactions failed, entries got recorded twice, and syncing with the central mainframes could lag by hours.',
+      constraints: 'Financial compliance rules, areas without power where battery life matters, low-spec Android phones (2GB RAM), and no room for a lost ledger entry.',
+      architecture: 'Clean Architecture with MVVM. Room SQLite holds an encrypted local cache, WorkManager queues a two-way sync engine that resolves conflicts, and the REST APIs use secure tokens.',
       keyDecisions: [
-        'Selected SQLite Room over cloud-direct sync to guarantee zero-latency field interactions even with zero cell connectivity.',
-        'Engineered an incremental cryptographic hashing protocol for syncing dirty records, cutting bandwidth consumption by over 60%.',
-        'Implemented rigorous local data encryption (SQLCipher) adhering to financial security guidelines.'
+        'Wrote to Room SQLite first instead of syncing straight to the cloud, so the app responds immediately even with no signal.',
+        'Built an incremental sync protocol that hashes changed records and sends only those, which cut bandwidth use by over 60%.',
+        'Encrypted local data with SQLCipher to meet financial security guidelines.'
       ],
-      hardestChallenge: 'Handling distributed transaction conflicts when multiple field officers interacted with shared group borrower accounts offline. Solved via deterministic timestamp version vectors and server reconciliation logic.',
+      hardestChallenge: 'Several field officers could edit the same group borrower account while offline, and their transactions would conflict later. I solved it with deterministic timestamp version vectors and reconciliation logic on the server.',
       results: [
-        'Empowered 10,000+ field officers across Bangladesh.',
-        'Reduced branch ledger reconciliation time from 3 hours to under 15 minutes daily.',
-        'Achieved 99.98% offline-to-online sync reliability under spotty 2G network conditions.'
+        'Used by 10,000+ field officers across Bangladesh.',
+        'Daily branch ledger reconciliation went from 3 hours to under 15 minutes.',
+        '99.98% offline-to-online sync reliability on spotty 2G.'
       ]
     }
   },
   {
     id: 'brac-agami',
-    title: 'BRAC Agami — Microfinance & Savings Platform',
-    shortDesc: 'Customer-facing financial mobile app for BRAC clients to manage loans, track savings deposits, and perform self-service digital transactions on iOS and Android.',
+    title: 'BRAC Agami: Microfinance & Savings App',
+    shortDesc: 'iOS and Android app that let BRAC clients manage their loans, track savings deposits and make digital transactions themselves.',
     tags: ['Flutter', 'Dart', 'GetX', 'Biometrics', 'Fintech', 'REST APIs'],
     featured: true,
-    impact: 'Published on Google Play & App Store serving digital microfinance clients',
+    impact: 'Released on Google Play and the App Store for BRAC microfinance clients',
     image: seven,
-    demo: 'https://play.google.com/store/apps/details?id=net.brac.agami',
+    demo: '',
     code: '',
-    appStore: 'https://apps.apple.com/app/brac-agami/id6475736735',
-    playStore: 'https://play.google.com/store/apps/details?id=net.brac.agami',
+    appStore: '',
+    playStore: '',
     caseStudy: {
-      overview: 'BRAC Agami is the customer-facing digital financial services platform allowing BRAC clients to monitor microfinance loan balances, review savings deposits, and access account services securely on iOS and Android.',
-      problem: 'Clients lacked a direct mobile self-service interface to track payment installments and savings balances without physically visiting branch offices or waiting for field officers.',
-      constraints: 'Strict financial regulatory compliance, multi-device cross-platform UI parity, low-bandwidth optimization, and robust hardware biometric authentication.',
-      architecture: 'Flutter cross-platform application utilizing GetX reactive state management, clean data layer abstraction, biometric authentication (fingerprint/Face ID), and secure tokenized REST API gateway.',
+      overview: 'BRAC Agami was built for BRAC clients to check loan balances, review savings deposits and access their accounts securely on iOS and Android.',
+      problem: 'Clients had no way to check installments or savings balances on their phones. They had to visit a branch or wait for a field officer.',
+      constraints: 'Financial regulations, the same UI on iOS and Android, low-bandwidth connections, and reliable biometric login.',
+      architecture: 'Flutter app with GetX for state management, a separate data layer, fingerprint and Face ID login, and a REST API gateway secured with tokens.',
       keyDecisions: [
-        'Adopted Flutter with GetX for instant reactive state propagation and unified UI across both iOS and Android.',
-        'Integrated device-level biometric authentication and token refresh cycles to secure personal financial statements.',
-        'Implemented lightweight client-side payload caching to ensure fluid UX on entry-level mobile devices under spotty connectivity.'
+        'Chose Flutter with GetX to get reactive state and one UI across iOS and Android.',
+        'Protected personal financial statements with device biometrics and token refresh.',
+        'Cached small payloads on the device so the app stays smooth on entry-level phones with weak connections.'
       ],
-      hardestChallenge: 'Ensuring consistent cryptographic biometric session storage across fragmented Android OEM Keystores and iOS Keychain services without credential desynchronization. Solved via unified biometric hardware wrappers with secure fallback challenges.',
+      hardestChallenge: 'Android Keystore behaves differently from one manufacturer to the next, and iOS Keychain is different again, so keeping biometric sessions consistent without credentials falling out of sync was hard. I wrapped the biometric hardware behind one interface with a secure fallback challenge.',
       results: [
-        'Published and live on both Google Play Store and Apple App Store.',
-        'Reduced branch inquiry counter foot-traffic by providing direct mobile loan statement visibility.',
-        'Maintained sub-second transaction statement rendering and smooth 60fps performance.'
+        'Released on the Google Play Store and the Apple App Store.',
+        'Fewer clients visited branch counters with inquiries, because they could see their loan statements on their phones.',
+        'Transaction statements rendered in under a second, and the app ran at 60fps.'
       ]
     }
   },
   {
     id: 'smart-survey',
-    title: 'Smart Survey — Enterprise Dynamic UI & Data Engine',
-    shortDesc: 'Enterprise field survey and data collection platform featuring a schema-driven Dynamic UI Engine, complex validation rules, and offline-first cloud sync.',
+    title: 'Smart Survey: Dynamic Forms & Field Data Collection',
+    shortDesc: 'Field survey app that builds its forms from a schema, handles complex validation rules, and works offline until it can sync.',
     tags: ['Flutter', 'Dart', 'Dynamic UI', 'GetX', 'SQLite', 'Offline-First'],
     featured: true,
-    impact: 'Dynamic schema engine powering nationwide socio-economic field research',
+    impact: 'Runs nationwide socio-economic field research from remote schemas',
     image: eight,
     demo: 'https://www.bracits.com',
     code: '',
     appStore: '',
     playStore: '',
     caseStudy: {
-      overview: 'Smart Survey is an enterprise mobile platform built for BRAC field enumerators and researchers to conduct extensive socio-economic assessments and demographic evaluations with zero network reliance.',
-      problem: 'Survey formats and conditional logic frequently changed between campaigns, requiring constant native app releases and risking data loss during remote village enumerations.',
-      constraints: 'Support for deeply nested branching logic, multi-page validation constraints, image attachments, and 100% offline survey completions.',
-      architecture: 'Dynamic JSON schema rendering engine in Flutter with GetX, local SQLite relational schema for draft persistence, and background sync worker with differential data compression.',
+      overview: 'Smart Survey is the app BRAC enumerators and researchers use for socio-economic assessments and demographic evaluations. It needs no network to run.',
+      problem: 'Survey formats and conditional logic changed between campaigns. Each change meant a new app release, and data could be lost while surveying remote villages.',
+      constraints: 'Deeply nested branching, validation across multiple pages, image attachments, and surveys that can be completed 100% offline.',
+      architecture: 'A Flutter app with GetX that renders forms from JSON schemas. Drafts are stored in SQLite, and a background worker syncs compressed changes.',
       keyDecisions: [
-        'Designed a declarative Dynamic UI Engine that interprets remote JSON schemas into native Flutter form widgets without requiring new app releases.',
-        'Engineered transactional SQLite state snapshots to prevent data loss if the device powers down mid-survey.',
-        'Implemented compressed image batching with client-side EXIF stripping before background queue sync.'
+        'Designed a UI engine that turns remote JSON schemas into native Flutter form widgets, so a new form needs no app release.',
+        'Saved state in transactional SQLite snapshots, so a phone that dies mid-survey loses nothing.',
+        'Compressed images in batches and stripped their EXIF data before queueing them for sync.'
       ],
-      hardestChallenge: 'Evaluating deeply nested conditional visibility rules and cross-field mathematical validations in real time without lagging the UI thread during multi-hundred question surveys. Solved by offloading validation graph resolution to background isolates.',
+      hardestChallenge: 'Surveys with hundreds of questions had nested visibility rules and calculations across fields, all evaluated live. To stop that from lagging the UI thread, I moved validation into background isolates.',
       results: [
-        'Eliminated app store redeployment cycles for new survey questionnaires through schema-driven updates.',
-        'Guaranteed zero survey responses lost during nationwide offline data collection campaigns.',
-        'Processed hundreds of thousands of structured survey responses seamlessly into central data warehouses.'
+        'New questionnaires go out as schema updates, with no app store release.',
+        'No survey responses lost during nationwide offline campaigns.',
+        'Hundreds of thousands of survey responses processed into central data warehouses.'
       ]
     }
   },
   {
     id: 'royal-touch',
-    title: 'Royal Touch — Capital Market Trading Platform',
-    shortDesc: 'Real-time stock trading and portfolio analysis mobile app for stock investors with live tickers, order execution, and portfolio analytics.',
+    title: 'Royal Touch: Stock Trading App',
+    shortDesc: 'Stock trading app for iOS and Android with live tickers, order execution and portfolio analysis.',
     tags: ['Flutter', 'Dart', 'C#', 'WebSockets', 'BLoC Pattern'],
     featured: true,
-    impact: 'Live order routing & stock tracking with sub-second price updates',
+    impact: 'Real-time order routing and stock tracking with sub-second price updates',
     image: one,
-    demo: 'https://play.google.com/store/apps/details?id=com.royalcapitalbd.apps.royalcapital',
+    demo: '',
     code: '',
-    appStore: 'https://apps.apple.com/us/app/royal-touch/id1612836493',
-    playStore: 'https://play.google.com/store/apps/details?id=com.royalcapitalbd.apps.royalcapital',
+    appStore: '',
+    playStore: '',
     caseStudy: {
-      overview: 'Royal Touch is a premier stock market application developed for Royal Capital Ltd., allowing retail and institutional investors to execute trades and analyze real-time market data on iOS and Android.',
-      problem: 'Investors suffered from delayed market data feeds and unstable sessions during peak market opening hours on high-volatility trading days.',
-      constraints: 'Sub-second real-time streaming requirement for Dhaka Stock Exchange (DSE) feeds, dual platform parity (iOS & Android) with a single codebase, strict biometric security.',
-      architecture: 'Flutter cross-platform application utilizing BLoC state management, WebSocket multiplexing for real-time order book and candle charts, and C# ASP.NET backend integration.',
+      overview: 'I worked on Royal Touch for Royal Capital Ltd. Retail and institutional investors used it to place trades and follow the market in real time on iOS and Android.',
+      problem: 'On volatile days, market data lagged and sessions dropped during the busy opening hours.',
+      constraints: 'Sub-second streaming from the Dhaka Stock Exchange (DSE), one codebase for iOS and Android, and strict biometric security.',
+      architecture: 'Flutter app with BLoC for state management, multiplexed WebSockets for the order book and candle charts, and a C# ASP.NET backend.',
       keyDecisions: [
-        'Adopted Flutter with BLoC to enforce predictable reactive state transitions during high-frequency market tick bursts.',
-        'Created custom lightweight canvas-based chart renderers to prevent UI jank during rapid candlestick updates.',
-        'Implemented biometrics and device fingerprinting for fast, secure two-factor trade confirmation.'
+        'Chose Flutter with BLoC to keep state changes predictable when market ticks arrive in bursts.',
+        'Wrote lightweight canvas chart renderers so fast candlestick updates do not make the UI stutter.',
+        'Used biometrics and device fingerprinting for quick two-factor trade confirmation.'
       ],
-      hardestChallenge: 'Preventing memory leaks and UI thread blocking when processing hundreds of market price updates per second during the 10:00 AM market opening rush. Handled by batching tick updates into 100ms render frames using RxDart throttle queues.',
+      hardestChallenge: 'When the market opened at 10:00 AM, the app got hundreds of price updates per second, which risked memory leaks and a blocked UI thread. I batched the ticks into 100ms render frames with RxDart throttle queues.',
       results: [
-        '4.5+ star rating on Google Play Store and Apple App Store.',
-        'Maintains steady 60fps scrolling and chart interactions across mid-range mobile devices.',
-        'Zero reported order routing desynchronizations during major volatility events.'
+        'Was rated 4.5+ stars on the Google Play Store and Apple App Store.',
+        'Scrolling and charts held a steady 60fps on mid-range phones.',
+        'No reported order routing desyncs during major volatility events.'
       ]
     }
   },
   {
     id: 'smart-bm',
-    title: 'Smart BM — Microfinance Branch Management Suite',
-    shortDesc: 'Executive tablet and mobile application for Branch Managers to monitor portfolio at risk (PAR), authorize disbursement overrides, and audit field records.',
+    title: 'Smart BM: Microfinance Branch Management App',
+    shortDesc: 'Tablet and phone app for BRAC Branch Managers to monitor portfolio at risk (PAR), authorize disbursement overrides and audit field records.',
     tags: ['Android', 'Kotlin', 'Coroutines', 'Jetpack', 'Data Visualization'],
     featured: true,
-    impact: 'Executive decision cockpit for branch risk management and daily settlement',
+    impact: 'Branch managers use it for risk checks and daily settlement',
     image: six,
-    demo: 'https://www.bracits.com/product/smartpo',
+    demo: '',
     code: '',
     appStore: '',
-    playStore: 'https://www.bracits.com/product/smartpo',
+    playStore: '',
     caseStudy: {
-      overview: 'Smart BM acts as the nerve center for Branch Managers at BRAC. It aggregates microfinance operations from up to 20 field officers per branch, providing executive dashboards, risk alerts, and emergency override capabilities.',
-      problem: 'Branch managers lacked real-time visibility into daily collection deficits until end-of-day cash reconciliation, delaying risk intervention and delinquency detection.',
-      constraints: 'Heavy data volume aggregation across thousands of borrower accounts on mobile devices with instant chart response.',
-      architecture: 'Android Kotlin application featuring Kotlin Flow / Coroutines for asynchronous data pipelines, MPAndroidChart for visual metrics, and role-based biometric authorization.',
+      overview: 'Smart BM is the Branch Manager counterpart to Smart PO. It brings together the work of up to 20 field officers per branch, with dashboards, risk alerts and emergency overrides.',
+      problem: 'Managers only found out about collection shortfalls at end-of-day cash reconciliation, which was late to act on risk or spot delinquency.',
+      constraints: 'Data from thousands of borrower accounts, aggregated on a mobile device, with charts that respond instantly.',
+      architecture: 'Kotlin Android app using Coroutines and Flow for async data, MPAndroidChart for charts, and biometric authorization based on role.',
       keyDecisions: [
-        'Engineered an on-device caching matrix that pre-computes delinquency indicators during branch check-in.',
-        'Implemented granular role-based approvals with cryptographic audit logs for disbursement verifications.'
+        'Cached data on the device and computed delinquency indicators ahead of time, during branch check-in.',
+        'Added role-based approvals with cryptographic audit logs for verifying disbursements.'
       ],
-      hardestChallenge: 'Rendering complex financial breakdown trees with over 15,000 sub-entries without triggering Android UI thread ANRs (Application Not Responding). Solved via custom paginated RecyclerView diffing and off-thread coroutine computations.',
+      hardestChallenge: 'Some financial breakdown trees have over 15,000 sub-entries, enough to freeze the app and trigger an ANR (Application Not Responding). I paginated the RecyclerView with custom diffing and moved the calculations off the main thread with coroutines.',
       results: [
-        'Deployed across nationwide BRAC IT microfinance branch networks.',
-        'Cut overdue borrower risk detection latency from 24+ hours to real-time.',
-        'Streamlined branch end-of-day audit cycle.'
+        'Deployed across the nationwide BRAC microfinance branch network.',
+        'Overdue borrower risk now shows up in real time. It used to take 24+ hours.',
+        'A simpler end-of-day audit for branches.'
       ]
     }
   },
   {
     id: 'bcb-fitness',
-    title: 'BCB Player Onboarding & Fitness Management Suite',
-    shortDesc: 'High-performance athletic tracking and clinical management suite for Bangladesh Cricket Board national team players, physicians, and coaching staff.',
+    title: 'BCB Player Onboarding & Fitness Management',
+    shortDesc: 'Fitness tracking and medical records for Bangladesh Cricket Board national team players, physicians and coaches.',
     tags: ['Android', 'Kotlin', 'Flutter', 'RBAC', 'Health Analytics', 'REST APIs'],
     featured: true,
-    impact: 'Data-driven performance monitoring and physiological tracking for national cricketers',
+    impact: 'Tracks fitness and performance for national team cricketers',
     image: nine,
     demo: 'https://www.tigercricket.com.bd',
     code: '',
     appStore: '',
     playStore: '',
     caseStudy: {
-      overview: 'Custom athlete management and clinical monitoring system built for the Bangladesh Cricket Board (BCB) to track national player fitness routines, rehab protocols, and medical clearances.',
-      problem: 'Player fitness reports, physiological assessments, and medical injury logs were siloed in disconnected spreadsheets, delaying coaching staff decisions ahead of international series.',
-      constraints: 'Strict health data privacy compliance, Role-Based Access Control (RBAC) separating player, physio, and coach views, and rapid real-time wellness check-ins.',
-      architecture: 'Modular mobile architecture with strict RBAC token validation, local encrypted metrics caching, dynamic medical assessment forms, and analytics visualization dashboards.',
+      overview: 'A custom system for the Bangladesh Cricket Board (BCB) to track national players’ fitness routines, rehab and medical clearances.',
+      problem: 'Fitness reports, physiological assessments and injury logs sat in separate spreadsheets, which slowed down coaching decisions before international series.',
+      constraints: 'Strict health data privacy, separate views for players, physios and coaches through Role-Based Access Control (RBAC), and quick real-time wellness check-ins.',
+      architecture: 'Modular mobile app with strict RBAC token validation, an encrypted local cache for metrics, dynamic medical assessment forms and analytics dashboards.',
       keyDecisions: [
-        'Implemented granular role-based views ensuring sensitive medical disclosures are restricted strictly to authorized team physicians.',
-        'Designed high-contrast, streamlined daily wellness entry forms allowing athletes to record recovery metrics in under 30 seconds.',
-        'Integrated automated threshold notifications for physiotherapy staff when player workload spikes increase injury risk.'
+        'Restricted sensitive medical details to authorized team physicians through role-based views.',
+        'Designed a high-contrast daily wellness form that players can complete in under 30 seconds.',
+        'Set up automatic alerts for physiotherapy staff when a spike in workload raises injury risk.'
       ],
-      hardestChallenge: 'Securing medical privacy and HIPAA-equivalent confidentiality standards on athlete personal devices while maintaining rapid offline data entry during overseas team tours.',
+      hardestChallenge: 'Medical data had to stay private on players’ own phones, to a HIPAA-equivalent standard, while still allowing quick offline entry on overseas tours.',
       results: [
-        'Adopted across national cricket teams, training academies, and medical squads.',
-        'Unified injury tracking and rehab progression into a single transparent pipeline for physiotherapists.',
-        'Shortened medical evaluation turnaround times before squad selections.'
+        'Used by national cricket teams, training academies and medical squads.',
+        'Physiotherapists follow injuries and rehab progress in one place.',
+        'Medical evaluations come back faster before squad selection.'
       ]
     }
   },
   {
     id: 'calculus-fms',
-    title: 'Calculus & Enterprise Fund Management Platform',
-    shortDesc: 'Full-stack enterprise project governance and fund monitoring platform with Keycloak OAuth, automated Jira worklog synchronization, and budget allocation analytics.',
+    title: 'Calculus: Project & Fund Management Platform',
+    shortDesc: 'Full-stack internal platform for tracking projects, funds and budgets, with Keycloak OAuth login and automatic Jira worklog sync.',
     tags: ['Angular', 'Spring Boot', 'Keycloak OAuth', 'REST APIs', 'Jira API', 'Full Stack'],
     featured: true,
-    impact: 'Centralized project governance, fund allocation, and automated billing audits',
+    impact: 'Project tracking, fund allocation and billing audits in one place',
     image: ten,
     demo: 'https://www.bracits.com',
     code: '',
     appStore: '',
     playStore: '',
     caseStudy: {
-      overview: 'Calculus is an internal full-stack enterprise platform managing project allocations, fund distributions, operational budgets, and engineering productivity metrics at BRAC IT Services.',
-      problem: 'Discrepancies between project budget billing and actual developer Jira worklogs created month-end accounting delays and resource utilization blind spots.',
-      constraints: 'Enterprise Single Sign-On (Keycloak OAuth/RBAC), high security audit requirements, and continuous synchronization with external Atlassian Jira APIs.',
-      architecture: 'Angular enterprise frontend with modular routing, Spring Boot / REST API backend, Keycloak identity management for RBAC, and background scheduled sync workers.',
+      overview: 'Calculus is the internal platform BRAC IT Services uses to manage project allocations, fund distribution, operating budgets and engineering productivity metrics.',
+      problem: 'Project billing and the hours developers logged in Jira did not match. That delayed month-end accounting and made it hard to see how people’s time was being used.',
+      constraints: 'Single sign-on with Keycloak (OAuth/RBAC), strict security audit requirements, and continuous sync with Atlassian’s Jira APIs.',
+      architecture: 'Angular frontend with modular routing, Spring Boot REST backend, Keycloak for identity and RBAC, and scheduled background sync workers.',
       keyDecisions: [
-        'Integrated Keycloak OAuth with token-based RBAC to secure financial allocations across different project hierarchies and department leads.',
-        'Engineered automated scheduled cron jobs to sync Jira worklog summaries and project milestones into relational reporting tables.',
-        'Built responsive analytical dashboards in Angular for leadership to review real-time budget burn rates.'
+        'Used Keycloak OAuth with token-based RBAC to control who can see and change allocations across project hierarchies and departments.',
+        'Wrote scheduled jobs that pull Jira worklog summaries and project milestones into relational reporting tables.',
+        'Built Angular dashboards where leadership can check budget burn in real time.'
       ],
-      hardestChallenge: 'Managing rate limits and payload volumes when reconciling large volumes of distributed Jira worklogs across hundreds of enterprise projects simultaneously. Solved with batch chunking and exponential backoff retry workers.',
+      hardestChallenge: 'Reconciling Jira worklogs across hundreds of projects at once ran into rate limits and large payloads. I split the work into batches and added retries with exponential backoff.',
       results: [
-        'Automated daily reconciliation of engineering worklogs against project budget caps.',
-        'Replaced manual spreadsheet project tracking with an audited, single source of truth.',
-        'Accelerated month-end financial audits and client project billing cycles.'
+        'Worklogs are reconciled against project budget caps automatically every day.',
+        'Replaced manual spreadsheet tracking with one audited record.',
+        'Faster month-end audits and client billing.'
       ]
     }
   },
   {
     id: 'royalty-platform',
-    title: 'Royalty — Rewards, Deals & Merchant Gateway',
-    shortDesc: 'Consumer lifestyle loyalty application and merchant validation suite featuring QR code redemption, payment gateway integrations, and merchant analytics.',
+    title: 'Royalty: Rewards, Deals & Merchant App',
+    shortDesc: 'Loyalty app for shoppers, plus a companion app merchants use to validate offers. Includes QR code redemption, payment gateways and merchant analytics.',
     tags: ['Java', 'Kotlin', 'Material Design', 'REST APIs', 'Payment Gateways'],
     featured: true,
-    impact: '100,000+ downloads with nationwide partner merchant network',
+    impact: '100,000+ downloads and a nationwide merchant network',
     image: two,
-    demo: 'https://play.google.com/store/apps/details?id=com.royalty.bd',
-    code: 'https://github.com/saifsiddiquee',
+    demo: '',
+    code: '',
     appStore: '',
-    playStore: 'https://play.google.com/store/apps/details?id=com.royalty.bd',
+    playStore: '',
     caseStudy: {
-      overview: 'Royalty is Bangladesh’s first dedicated privilege program app, connecting consumers with exclusive discounts across restaurants, retail, and lifestyle brands, coupled with a dedicated merchant redemption app.',
-      problem: 'Merchants struggled with slow verification and fraud at point-of-sale, while consumers required instant dynamic coupon generation that worked even with unstable network connections.',
-      constraints: 'Fast POS validation (< 3 seconds), zero coupon double-spending, integrated bKash / SSLCommerz payment gateways.',
-      architecture: 'Native Android architecture utilizing Retrofit, custom QR code generator with time-based OTP tokens, and event-driven payment confirmation webhooks.',
+      overview: 'Royalty was Bangladesh’s first dedicated privilege program app. It gave people discounts at restaurants, shops and lifestyle brands, and merchants redeemed them through a separate app.',
+      problem: 'Merchants dealt with slow verification and fraud at the counter. Customers needed coupons generated on the spot, even on an unstable connection.',
+      constraints: 'Validation at the counter in under 3 seconds, no coupon used twice, and payments through bKash and SSLCommerz.',
+      architecture: 'Native Android app using Retrofit, a custom QR generator with time-based OTP tokens, and webhooks for payment confirmation.',
       keyDecisions: [
-        'Created a dynamic QR token generator that rotates every 60 seconds to prevent coupon screenshot sharing fraud.',
-        'Engineered a separate Merchant app (Royalty Merchant) with instant acoustic feedback on successful redemption.'
+        'Made the QR token change every 60 seconds, so a screenshot of a coupon is no use to anyone else.',
+        'Built a separate app for merchants (Royalty Merchant) that plays a sound as soon as a redemption goes through.'
       ],
-      hardestChallenge: 'Handling seamless payment gateway return redirects across varying Android OEM browser implementations without dropping checkout session state.',
+      hardestChallenge: 'Browsers on different Android phones handled the return from the payment gateway differently, and the checkout session could get lost on the way back. The app had to keep that session intact on all of them.',
       results: [
-        'Over 100K+ downloads with active daily user retention.',
-        'Over 200+ partner merchants onboarded and processing live validations daily.',
-        'Eliminated discount fraud through dynamic rotating QR verification.'
+        '100K+ downloads, with people coming back daily while it was live.',
+        '200+ partner merchants validated offers every day.',
+        'Rotating QR codes put an end to discount fraud.'
       ]
     }
   }

@@ -84,7 +84,7 @@ export function ProjectsPage() {
                   Home
                 </BreadcrumbItem>
                 <BreadcrumbItem href="/projects" isCurrentPage>
-                  Projects Archive
+                  Projects
                 </BreadcrumbItem>
               </Breadcrumb>
 
@@ -94,7 +94,7 @@ export function ProjectsPage() {
                 renderIcon={ArrowLeft}
                 onClick={() => navigate('/')}
               >
-                Back to Home
+                Back to home
               </Button>
             </div>
           </Column>
@@ -103,10 +103,10 @@ export function ProjectsPage() {
         {/* Header Section */}
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">01 // Complete Archive</span>
-            <h1 className="section-title">All Projects & Production Systems</h1>
+            <span className="section-label">01 // Work</span>
+            <h1 className="section-title">All projects</h1>
             <p className="section-desc" style={{ marginBottom: '2.5rem' }}>
-              Comprehensive catalog of enterprise mobile apps, high-frequency financial platforms, and distributed systems architected and shipped across 6+ years of engineering.
+              Mobile apps, financial platforms and internal systems I've worked on over 6+ years.
             </p>
           </Column>
         </Row>
@@ -116,7 +116,7 @@ export function ProjectsPage() {
           <Column sm={4} md={4} lg={6}>
             <Search
               size="lg"
-              placeholder="Search by name, technology, or impact..."
+              placeholder="Search by name or technology"
               labelText="Search projects"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -165,7 +165,7 @@ export function ProjectsPage() {
               borderBottom: '1px solid var(--cds-border-subtle)'
             }}>
               <span>
-                Showing {filteredProjects.length} of {projectsData.length} production projects
+                Showing {filteredProjects.length} of {projectsData.length} projects
                 {selectedTag !== 'All' && ` (filtered by ${selectedTag})`}
                 {searchQuery && ` (matching "${searchQuery}")`}
               </span>
@@ -178,7 +178,7 @@ export function ProjectsPage() {
                   onClick={handleClearFilters}
                   style={{ padding: '0 0.5rem', minHeight: 'auto', height: '1.5rem' }}
                 >
-                  Clear Filters
+                  Clear filters
                 </Button>
               )}
             </div>
@@ -211,13 +211,13 @@ export function ProjectsPage() {
                 borderRadius: '4px'
               }}>
                 <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--cds-text-primary)' }}>
-                  No projects match your criteria
+                  No projects found
                 </h3>
                 <p style={{ color: 'var(--cds-text-secondary)', marginBottom: '1.5rem', fontSize: '0.9375rem' }}>
-                  Try adjusting your search terms or clearing the selected tag filter.
+                  Try a different search or clear the filters.
                 </p>
                 <Button size="sm" kind="tertiary" onClick={handleClearFilters}>
-                  Reset All Filters
+                  Clear filters
                 </Button>
               </div>
             </Column>
@@ -234,7 +234,7 @@ export function ProjectsPage() {
               rel="noopener noreferrer"
               renderIcon={LogoGithub}
             >
-              Explore Open-Source Repositories on GitHub
+              See my code on GitHub
             </Button>
           </Column>
         </Row>

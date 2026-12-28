@@ -22,12 +22,12 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
       open={isOpen}
       onRequestClose={onClose}
       modalHeading={project.title}
-      modalLabel="Architectural Case Study"
+      modalLabel="Case study"
       passiveModal={false}
-      primaryButtonText="Close Case Study"
+      primaryButtonText="Close"
       onRequestSubmit={onClose}
       size="lg"
-      aria-label={`Case Study: ${project.title}`}
+      aria-label={`Case study: ${project.title}`}
     >
       <div style={{ padding: '0.5rem 0' }}>
         {/* Tags */}
@@ -42,7 +42,7 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
         {/* Overview */}
         <div style={{ marginBottom: '2rem' }}>
           <h4 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--cds-text-primary)' }}>
-            System Overview
+            Overview
           </h4>
           <p style={{ color: 'var(--cds-text-secondary)', lineHeight: 1.6, fontSize: '0.9375rem' }}>
             {caseStudy.overview}
@@ -53,7 +53,7 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
           <div style={{ padding: '1rem', backgroundColor: 'var(--cds-layer-01)', borderLeft: '3px solid var(--cds-support-error, #da1e28)' }}>
             <h5 style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--cds-text-primary)', marginBottom: '0.5rem' }}>
-              The Problem
+              The problem
             </h5>
             <p style={{ fontSize: '0.875rem', color: 'var(--cds-text-secondary)', lineHeight: 1.5 }}>
               {caseStudy.problem}
@@ -62,7 +62,7 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
 
           <div style={{ padding: '1rem', backgroundColor: 'var(--cds-layer-01)', borderLeft: '3px solid var(--cds-support-warning, #f1c21b)' }}>
             <h5 style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--cds-text-primary)', marginBottom: '0.5rem' }}>
-              Scale & Constraints
+              Constraints
             </h5>
             <p style={{ fontSize: '0.875rem', color: 'var(--cds-text-secondary)', lineHeight: 1.5 }}>
               {caseStudy.constraints}
@@ -73,7 +73,7 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
         {/* Architecture */}
         <div style={{ marginBottom: '2rem' }}>
           <h4 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--cds-text-primary)' }}>
-            Architecture & Design Decisions
+            How it was built
           </h4>
           <p style={{ color: 'var(--cds-text-secondary)', lineHeight: 1.6, fontSize: '0.9375rem', marginBottom: '1rem' }}>
             {caseStudy.architecture}
@@ -90,7 +90,7 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
         {/* Hardest Challenge */}
         <div style={{ marginBottom: '2rem', padding: '1rem 1.25rem', backgroundColor: 'var(--cds-layer-02)', border: '1px solid var(--cds-border-subtle)' }}>
           <h5 style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--cds-link-primary, #0f62fe)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Chip size={16} /> Hardest Engineering Challenge & Resolution
+            <Chip size={16} /> The hardest part
           </h5>
           <p style={{ fontSize: '0.875rem', color: 'var(--cds-text-secondary)', lineHeight: 1.6, margin: 0 }}>
             {caseStudy.hardestChallenge}
@@ -100,7 +100,7 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
         {/* Measurable Results */}
         <div style={{ marginBottom: '2rem' }}>
           <h4 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '0.75rem', color: 'var(--cds-text-primary)' }}>
-            Quantifiable Results
+            Results
           </h4>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
             {caseStudy.results.map((result, idx) => (
@@ -125,56 +125,58 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
         </div>
 
         {/* External Links */}
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid var(--cds-border-subtle)' }}>
-          {project.demo && (
-            <Button
-              kind="primary"
-              size="sm"
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              renderIcon={Launch}
-            >
-              Open Live Application / Portal
-            </Button>
-          )}
-          {project.appStore && (
-            <Button
-              kind="tertiary"
-              size="sm"
-              href={project.appStore}
-              target="_blank"
-              rel="noopener noreferrer"
-              renderIcon={Launch}
-            >
-              Apple App Store
-            </Button>
-          )}
-          {project.playStore && project.playStore !== project.demo && (
-            <Button
-              kind="tertiary"
-              size="sm"
-              href={project.playStore}
-              target="_blank"
-              rel="noopener noreferrer"
-              renderIcon={Launch}
-            >
-              Google Play Store
-            </Button>
-          )}
-          {project.code && (
-            <Button
-              kind="ghost"
-              size="sm"
-              href={project.code}
-              target="_blank"
-              rel="noopener noreferrer"
-              renderIcon={LogoGithub}
-            >
-              View Repository
-            </Button>
-          )}
-        </div>
+        {(project.demo || project.appStore || project.playStore || project.code) && (
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid var(--cds-border-subtle)' }}>
+            {project.demo && (
+              <Button
+                kind="primary"
+                size="sm"
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                renderIcon={Launch}
+              >
+                Open app or website
+              </Button>
+            )}
+            {project.appStore && (
+              <Button
+                kind="tertiary"
+                size="sm"
+                href={project.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                renderIcon={Launch}
+              >
+                Apple App Store
+              </Button>
+            )}
+            {project.playStore && project.playStore !== project.demo && (
+              <Button
+                kind="tertiary"
+                size="sm"
+                href={project.playStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                renderIcon={Launch}
+              >
+                Google Play Store
+              </Button>
+            )}
+            {project.code && (
+              <Button
+                kind="ghost"
+                size="sm"
+                href={project.code}
+                target="_blank"
+                rel="noopener noreferrer"
+                renderIcon={LogoGithub}
+              >
+                View on GitHub
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </Modal>
   )

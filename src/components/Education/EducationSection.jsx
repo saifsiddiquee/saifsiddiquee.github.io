@@ -17,10 +17,10 @@ export function EducationSection() {
       <FlexGrid>
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">05 // Academic Background</span>
-            <h2 className="section-title">Education & Credentials</h2>
+            <span className="section-label">05 // Education</span>
+            <h2 className="section-title">Where I studied</h2>
             <p className="section-desc">
-              Formal foundation in computer science, distributed algorithms, and software engineering.
+              Two degrees in computer science and engineering, and college before that.
             </p>
           </Column>
         </Row>
@@ -70,7 +70,7 @@ export function EducationSection() {
                 </div>
 
                 <div className="metric-badge">
-                  <Calendar size={14} /> {edu.startYear} — {edu.endYear}
+                  <Calendar size={14} /> {edu.startYear}–{edu.endYear}
                 </div>
               </Tile>
             </Column>

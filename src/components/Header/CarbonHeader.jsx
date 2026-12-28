@@ -114,7 +114,7 @@ export function CarbonHeader() {
               Contact
             </SideNavLink>
             <SideNavLink href={headerData.resumePdf} target="_blank" rel="noopener noreferrer">
-              Download Résumé (PDF)
+              Download résumé (PDF)
             </SideNavLink>
           </SideNavItems>
         </SideNav>

@@ -20,10 +20,10 @@ export function ExperienceSection() {
       <FlexGrid>
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">02 // Career Track</span>
-            <h2 className="section-title">Professional Experience</h2>
+            <span className="section-label">02 // Experience</span>
+            <h2 className="section-title">Where I've worked</h2>
             <p className="section-desc">
-              Over 5+ years of software engineering leadership, shipping resilient mobile architectures and enterprise distributed platforms.
+              5+ years of building mobile apps and enterprise systems, and leading the teams behind them.
             </p>
           </Column>
         </Row>
@@ -69,13 +69,13 @@ export function ExperienceSection() {
 
                   <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                     <span className="metric-badge">
-                      <Calendar size={14} /> {item.startYear} — {item.endYear}
+                      <Calendar size={14} /> {item.startYear}–{item.endYear}
                     </span>
                     <span className="metric-badge">
                       <Location size={14} /> {item.location}
                     </span>
                     {index === 0 && (
-                      <Tag type="blue" size="sm">Current Role</Tag>
+                      <Tag type="blue" size="sm">Current role</Tag>
                     )}
                   </div>
                 </div>

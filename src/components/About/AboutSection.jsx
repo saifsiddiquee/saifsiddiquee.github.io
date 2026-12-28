@@ -16,23 +16,23 @@ export function AboutSection() {
   const pillars = [
     {
       icon: ArchitectureIcon,
-      title: 'Offline-First & Resilience',
-      desc: 'Architecting local-first data pipelines with Room SQLite, WorkManager, and deterministic sync engines that guarantee zero transaction loss in hostile network environments.'
+      title: 'Offline-first apps',
+      desc: 'I store data on the device first with Room SQLite, then sync it with WorkManager, so no transactions are lost when the network is bad.'
     },
     {
       icon: Devices,
-      title: 'Mobile System Design',
-      desc: 'Deep specialization in Android SDK and cross-platform Flutter development, adhering to Clean Architecture, reactive BLoC/Coroutines state flows, and modular design.'
+      title: 'Android and Flutter',
+      desc: 'These are what I know best. I work with Clean Architecture, BLoC or Coroutines for state, and code split into modules.'
     },
     {
       icon: Code,
-      title: 'High-Throughput Performance',
-      desc: 'Optimizing memory footprint, eliminating UI thread blocking (ANRs), and structuring high-frequency ticker feeds for financial and stock exchange applications.'
+      title: 'Performance',
+      desc: 'I track down memory problems and frozen screens (ANRs), and I have built fast-moving price feeds for financial and stock exchange apps.'
     },
     {
       icon: UserMultiple,
-      title: 'Team Mentorship & Review',
-      desc: 'Leading code review standards, fostering automated testing hygiene, and mentoring emerging software engineers across multi-squad enterprise teams.'
+      title: 'Mentoring and code review',
+      desc: 'I set code review standards, push for automated tests, and mentor junior engineers across several teams.'
     }
   ]
 
@@ -41,10 +41,10 @@ export function AboutSection() {
       <FlexGrid>
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">03 // Engineering Mindset</span>
-            <h2 className="section-title">About & Engineering Philosophy</h2>
+            <span className="section-label">03 // About</span>
+            <h2 className="section-title">About me</h2>
             <p className="section-desc">
-              How I approach software engineering, system reliability, and collaborative delivery.
+              Who I am and how I like to work.
             </p>
           </Column>
         </Row>
@@ -64,7 +64,7 @@ export function AboutSection() {
                 color: 'var(--cds-text-primary)',
                 marginBottom: '1rem'
               }}>
-                Building software that works when the real world doesn't.
+                I build apps for places with bad internet.
               </h3>
               <p style={{
                 fontSize: '1rem',
@@ -72,7 +72,7 @@ export function AboutSection() {
                 color: 'var(--cds-text-secondary)',
                 marginBottom: '1rem'
               }}>
-                I am a Senior Software Engineer based in Dhaka, Bangladesh, with more than five years of production experience building high-stakes mobile platforms. My work at BRAC IT Services focuses on microfinance systems where a dropped connection or lost database row directly impacts a loan officer in a remote village.
+                I'm Saif, a Senior Software Engineer in Dhaka, Bangladesh, with more than five years of experience building mobile apps for production. At BRAC IT Services I work on microfinance systems, where a dropped connection or a lost database row is a real problem for a loan officer in a remote village.
               </p>
               <p style={{
                 fontSize: '1rem',
@@ -80,7 +80,7 @@ export function AboutSection() {
                 color: 'var(--cds-text-secondary)',
                 marginBottom: '1rem'
               }}>
-                I approach systems with a pragmatic engineering mindset: prioritize clarity over cleverness, design for failure modes early, and treat the mobile client as a first-class distributed node rather than just a dumb display for a server.
+                I prefer clear code to clever code, and I plan for things to fail from the start. I also treat the phone as a full part of the system, because it often has to keep working when it can't reach the server.
               </p>
               <p style={{
                 fontSize: '1rem',
@@ -88,7 +88,7 @@ export function AboutSection() {
                 color: 'var(--cds-text-secondary)',
                 margin: 0
               }}>
-                Outside of architecting production apps, I continuously explore cross-platform paradigms, developer tooling ergonomics, and emerging cloud technologies.
+                In my own time I try out cross-platform frameworks, developer tools and new cloud services. I'm also into photography and competitive gaming.
               </p>
             </Tile>
           </Column>

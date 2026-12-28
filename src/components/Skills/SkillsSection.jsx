@@ -14,10 +14,10 @@ export function SkillsSection() {
       <FlexGrid>
         <Row>
           <Column sm={4} md={8} lg={16}>
-            <span className="section-label">04 // Core Competencies</span>
-            <h2 className="section-title">Technical Skills & Tooling</h2>
+            <span className="section-label">04 // Skills</span>
+            <h2 className="section-title">What I work with</h2>
             <p className="section-desc">
-              Technologies and architectural practices verified through production deployments and enterprise maintenance.
+              Languages, tools and practices I have used on production apps.
             </p>
           </Column>
         </Row>

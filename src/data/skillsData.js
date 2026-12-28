@@ -4,19 +4,19 @@ export const skillsCategories = [
     skills: ['Kotlin', 'Java', 'Dart', 'Swift', 'TypeScript', 'JavaScript', 'C#', 'SQL']
   },
   {
-    category: 'Mobile & Architecture',
+    category: 'Mobile & architecture',
     skills: ['Android SDK', 'Flutter', 'Jetpack Compose', 'MVVM & Clean Architecture', 'BLoC Pattern', 'Coroutines & Flow', 'WorkManager', 'Offline-First Sync']
   },
   {
-    category: 'Backend & Cloud',
+    category: 'Backend & cloud',
     skills: ['RESTful APIs', 'Node.js', 'Spring Boot', 'WebSockets', 'Firebase', 'Microservices', 'GraphQL']
   },
   {
-    category: 'Data & Security',
+    category: 'Data & security',
     skills: ['Room SQLite', 'SQLCipher (Encryption)', 'MySQL', 'PostgreSQL', 'Redis', 'OAuth2 / Biometrics']
   },
   {
-    category: 'Engineering Tools & DevOps',
+    category: 'Tools & DevOps',
     skills: ['Git & GitHub Actions', 'CI/CD Pipelines', 'Figma', 'Postman', 'Gradle', 'Android Studio Profiler', 'Unit & UI Testing']
   }
 ]

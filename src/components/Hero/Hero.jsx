@@ -4,8 +4,7 @@ import {
   Row,
   Column,
   Button,
-  Tag,
-  Tile
+  Tag
 } from '@carbon/react'
 import {
   ArrowDown,
@@ -42,7 +41,7 @@ export function Hero() {
                 {headerData.status}
               </Tag>
               <span className="metric-badge">
-                <Location size={14} /> Bangladesh · Remote / Relocation
+                <Location size={14} /> Bangladesh · Open to remote or relocation
               </span>
             </div>
 
@@ -67,7 +66,7 @@ export function Hero() {
               marginBottom: '1.5rem',
               fontFamily: 'var(--cds-font-family)'
             }}>
-              {headerData.title} <span style={{ color: 'var(--cds-text-secondary)', fontWeight: 400 }}>— Mobile & Distributed Systems</span>
+              {headerData.title} <span style={{ color: 'var(--cds-text-secondary)', fontWeight: 400 }}>· Mobile & Distributed Systems</span>
             </h2>
 
             {/* Paragraph / Narrative */}
@@ -88,7 +87,7 @@ export function Hero() {
                 renderIcon={ArrowDown}
                 onClick={scrollToWork}
               >
-                Explore Featured Work
+                See my work
               </Button>
               <Button
                 kind="tertiary"
@@ -97,14 +96,14 @@ export function Hero() {
                 rel="noopener noreferrer"
                 renderIcon={DocumentDownload}
               >
-                Download Résumé (PDF)
+                Download résumé (PDF)
               </Button>
               <Button
                 kind="ghost"
                 href={`mailto:${contactsData.email}`}
                 renderIcon={Email}
               >
-                Get In Touch
+                Email me
               </Button>
             </div>
           </Column>
@@ -122,20 +121,6 @@ export function Hero() {
             </div>
           </Column>
         </Row>
-
-        {/* Full-width Metrics Row */}
-        <div className="hero-metrics-grid">
-          {headerData.stats.map((stat, idx) => (
-            <Tile key={idx} className="metric-tile">
-              <div className="metric-tile-value">
-                {stat.value}
-              </div>
-              <div className="metric-tile-label">
-                {stat.label}
-              </div>
-            </Tile>
-          ))}
-        </div>
       </FlexGrid>
     </section>
   )
